@@ -1,0 +1,22 @@
+@* OWNER: TEAM FILE (shared skeleton - everyone) *@
+@* Landing page for visitors who are not signed in *@
+@{
+    ViewData["Title"] = "Welcome";
+}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Campus sports, together</p>
+        <h1>Find your people.<br /><span class="accent">Play your game.</span></h1>
+        <p class="lead">Organise casual football, basketball, badminton and more - or jump into a game that already has a space for you.</p>
+        <div class="hero-actions">
+            <a class="button big" asp-controller="Account" asp-action="Register">Create a free account</a>
+            <a class="button ghost big" asp-controller="Account" asp-action="Login">Sign in</a>
+        </div>
+    </div>
+    <img src="~/img/court.svg" alt="" class="hero-art" />
+</section>
+<section class="steps">
+    <div class="step"><span>1</span><strong>Create your profile</strong><p>Your name, favourite sport and a short bio.</p></div>
+    <div class="step"><span>2</span><strong>Find or host a game</strong><p>Search hosted games or publish your own.</p></div>
+    <div class="step"><span>3</span><strong>Play</strong><p>Join with one click and see who else is coming.</p></div>
+</section>

@@ -1,0 +1,59 @@
+@* OWNER: REGISTRATION component - Game Registrations *@
+@* REGISTRATION component - players panel: Join / Rejoin / Leave, participant list, attendance link *@
+@model RegistrationPanelViewModel
+@{
+    clsGame g = Model.Game;
+}
+<div class="card panel">
+    <div class="panel-head">
+        <h2>Players (@Model.Participants.Count of @g.Capacity)</h2>
+        @if (Model.MyStatus != "")
+        {
+            <span>Your place: <partial name="_StatusBadge" model="Model.MyStatus" /></span>
+        }
+    </div>
+
+    <div class="actions">
+        @if (Model.CanJoin)
+        {
+            <form asp-controller="Registrations" asp-action="Join" method="post" class="inline">
+                <input type="hidden" name="gameId" value="@g.GameID" />
+                <button class="button" type="submit">@(Model.MyStatus == "Cancelled" ? "Rejoin game" : "Join game")</button>
+            </form>
+        }
+        @if (Model.CanLeave)
+        {
+            <form asp-controller="Registrations" asp-action="Leave" method="post" class="inline">
+                <input type="hidden" name="gameId" value="@g.GameID" />
+                <button class="button danger" type="submit">Leave game</button>
+            </form>
+        }
+        @if (!Model.IsOrganiser && g.Status == "Open" && !g.HasStarted && g.PlacesLeft == 0 && Model.MyStatus != "Confirmed")
+        {
+            <span class="muted">This game is full.</span>
+        }
+        @if (Model.CanRecordAttendance)
+        {
+            <a class="button ghost" asp-controller="Registrations" asp-action="Attendance" asp-route-id="@g.GameID">Record attendance</a>
+        }
+    </div>
+
+    @if (Model.Participants.Count == 0)
+    {
+        <p class="empty">Nobody has joined yet.</p>
+    }
+    else
+    {
+        <ul class="people">
+            @foreach (clsRegistration p in Model.Participants)
+            {
+                <li>
+                    <span class="avatar">@p.PlayerName.Substring(0, 1).ToUpper()</span>
+                    <a asp-controller="Players" asp-action="Details" asp-route-id="@p.PlayerID">@p.PlayerName</a>
+                    @if (p.PlayerID == g.OrganiserID) { <small class="muted">(organiser)</small> }
+                    <partial name="_StatusBadge" model="p.Status" />
+                </li>
+            }
+        </ul>
+    }
+</div>

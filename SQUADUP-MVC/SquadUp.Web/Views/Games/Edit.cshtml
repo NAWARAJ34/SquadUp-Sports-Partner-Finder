@@ -1,0 +1,18 @@
+@* OWNER: MANAGEMENT component - Game Management *@
+@* EDIT a game (organiser only) *@
+@model GameForm
+@{
+    ViewData["Title"] = "Edit game";
+}
+<div class="form-page">
+    <h1>Edit game</h1>
+    @if (ViewBag.Error != null)
+    {
+        <partial name="_Errors" model="(string)ViewBag.Error" />
+    }
+    <form asp-action="Edit" asp-route-id="@Model.GameID" method="post" class="form">
+        <partial name="_GameForm" model="Model" />
+        <button class="button" type="submit">Save changes</button>
+        <a class="button ghost" asp-action="Details" asp-route-id="@Model.GameID">Back</a>
+    </form>
+</div>

@@ -1,0 +1,82 @@
+@* OWNER: TEAM FILE (shared skeleton - everyone) *@
+@*
+    PRESENTATION LAYER - _Layout.cshtml
+    The frame around every page: the top navigation bar (MAIN MENU),
+    the message banners and the page content (@RenderBody).
+    Signed in:  Profile  ->  Games  ->  My games
+*@
+@{
+    bool signedIn = User.Identity != null && User.Identity.IsAuthenticated;
+    string controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // Which top-bar item is highlighted
+    bool onProfile = controller == "Players" && action == "Profile" || controller == "Account" && action == "ChangePassword";
+    bool onMyGames = controller == "Registrations";
+    bool onGames = !onProfile && !onMyGames && (controller == "Games" || (controller == "Home" && action == "Games") || controller == "Players");
+    string Nav(bool active) => active ? "nav-link active" : "nav-link";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - SQUADUP</title>
+    <link rel="icon" href="~/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(signedIn ? "app" : "public")">
+
+    <header class="topbar">
+        <a class="brand" asp-controller="Home" asp-action="Index">
+            <img src="~/img/logo.svg" alt="" /> SQUADUP<span class="dot">.</span>
+        </a>
+
+        @if (signedIn)
+        {
+            <nav class="topnav" aria-label="Main menu">
+                <a class="@Nav(onProfile)" asp-controller="Players" asp-action="Profile">My profile</a>
+                <a class="@Nav(onGames)" asp-controller="Home" asp-action="Games">Games</a>
+                <a class="@Nav(onMyGames)" asp-controller="Registrations" asp-action="MyGames">My games</a>
+            </nav>
+            @* Account menu: opens from the avatar *@
+            <details class="menu account-menu">
+                <summary class="account" title="Account">
+                    <span class="avatar">@User.Identity.Name.Substring(0, 1).ToUpper()</span>
+                    <span class="account-name">@User.Identity.Name</span>
+                    <span class="caret">▾</span>
+                </summary>
+                <div class="menu-panel">
+                    <a class="menu-item" asp-controller="Players" asp-action="Profile">👤&nbsp; My profile</a>
+                    <a class="menu-item" asp-controller="Account" asp-action="ChangePassword">🔒&nbsp; Change password</a>
+                    <div class="menu-divider"></div>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button class="menu-item" type="submit">↩&nbsp; Sign out</button>
+                    </form>
+                </div>
+            </details>
+        }
+        else
+        {
+            <div class="account">
+                <a class="button ghost" asp-controller="Account" asp-action="Login">Sign in</a>
+                <a class="button" asp-controller="Account" asp-action="Register">Create account</a>
+            </div>
+        }
+    </header>
+
+    <main class="content">
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert success" role="status">@TempData["Message"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert error" role="alert">@TempData["Error"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">SQUADUP · Your campus. Your game.</footer>
+</body>
+</html>

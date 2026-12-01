@@ -1,0 +1,56 @@
+@* OWNER: REGISTRATION component - Game Registrations *@
+@* LIST my registrations - upcoming and history *@
+@model List<clsRegistration>
+@{
+    ViewData["Title"] = "My games";
+    var upcoming = Model.Where(r => r.IsUpcoming).OrderBy(r => r.StartAt).ToList();
+    var history = Model.Except(upcoming).ToList();
+}
+<p class="back"><a asp-controller="Home" asp-action="Games">&larr; Games</a></p>
+<h1>My games</h1>
+
+<h2>Upcoming</h2>
+@if (upcoming.Count == 0)
+{
+    <p class="empty">No upcoming games. <a asp-controller="Games" asp-action="Index">Find one</a>.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Game</th><th>When</th><th>Where</th><th></th></tr></thead>
+        <tbody>
+            @foreach (clsRegistration r in upcoming)
+            {
+                <tr>
+                    <td><a asp-controller="Games" asp-action="Details" asp-route-id="@r.GameID">@r.GameTitle</a></td>
+                    <td>@r.StartLocal.ToString("ddd d MMM, HH:mm")</td>
+                    <td>@r.Venue</td>
+                    <td>@(r.OrganiserID == r.PlayerID ? "Hosting" : "")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2>History</h2>
+@if (history.Count == 0)
+{
+    <p class="empty">Nothing here yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Game</th><th>When</th><th>Game status</th><th>My status</th></tr></thead>
+        <tbody>
+            @foreach (clsRegistration r in history)
+            {
+                <tr>
+                    <td><a asp-controller="Games" asp-action="Details" asp-route-id="@r.GameID">@r.GameTitle</a></td>
+                    <td>@r.StartLocal.ToString("ddd d MMM yyyy")</td>
+                    <td><partial name="_StatusBadge" model="r.GameStatus" /></td>
+                    <td><partial name="_StatusBadge" model="r.Status" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

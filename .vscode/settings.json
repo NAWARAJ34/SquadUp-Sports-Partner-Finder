@@ -1,0 +1,6 @@
+{
+  // SQUADUP - FINAL: load the website and all three test projects together
+  "dotnet.defaultSolution": "SQUADUP-Final.sln",
+  "files.exclude": { "**/bin": true, "**/obj": true },
+  "terminal.integrated.cwd": "${workspaceFolder}"
+}

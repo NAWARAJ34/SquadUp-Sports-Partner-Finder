@@ -1,0 +1,15 @@
+@* OWNER: TEAM FILE (shared skeleton - everyone) *@
+@* Shows the validation messages from a Valid() method as a list *@
+@model string
+@if (!string.IsNullOrEmpty(Model))
+{
+    <div class="alert error" role="alert">
+        <strong>Please fix the following:</strong>
+        <ul>
+            @foreach (string message in Model.Split(". ", StringSplitOptions.RemoveEmptyEntries))
+            {
+                <li>@message.Trim().TrimEnd('.').</li>
+            }
+        </ul>
+    </div>
+}

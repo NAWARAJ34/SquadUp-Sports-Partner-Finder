@@ -1,0 +1,25 @@
+@* OWNER: ADMIN component - Player Profiles *@
+@* LOGIN page *@
+@{
+    ViewData["Title"] = "Sign in";
+}
+<div class="form-page">
+    <h1>Sign in</h1>
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert error" role="alert">@ViewBag.Error</div>
+    }
+    <form asp-controller="Account" asp-action="Login" method="post" class="form">
+        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="@ViewBag.Email" required maxlength="150" autocomplete="username" />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required maxlength="64" autocomplete="current-password" />
+
+        <button class="button" type="submit">Sign in</button>
+    </form>
+    <p><a asp-controller="Account" asp-action="ForgotPassword">Forgot your password?</a></p>
+    <p>New here? <a asp-controller="Account" asp-action="Register">Create an account</a></p>
+</div>

@@ -1,0 +1,35 @@
+@* OWNER: REGISTRATION component - Game Registrations *@
+@* ATTENDANCE - my finished hosted games; pick one to record who attended *@
+@model List<clsGame>
+@{
+    ViewData["Title"] = "Attendance";
+}
+<p><a asp-controller="Home" asp-action="Games">&larr; Games</a></p>
+<section class="page-head">
+    <p class="eyebrow">Attendance</p>
+    <h1>Who turned up?</h1>
+    <p class="lead">After a game you host has finished, mark each player as Attended or No-show.</p>
+</section>
+
+@if (Model.Count == 0)
+{
+    <p class="empty">You have no finished games yet. When a game you host ends, it appears here.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Game</th><th>Played</th><th>Players</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            @foreach (clsGame g in Model)
+            {
+                <tr>
+                    <td><a asp-controller="Games" asp-action="Details" asp-route-id="@g.GameID">@g.Title</a></td>
+                    <td>@g.StartLocal.ToString("ddd d MMM yyyy, HH:mm")</td>
+                    <td>@g.Occupancy</td>
+                    <td><partial name="_StatusBadge" model="g.Status" /></td>
+                    <td><a class="button small" asp-action="Attendance" asp-route-id="@g.GameID">Record attendance</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

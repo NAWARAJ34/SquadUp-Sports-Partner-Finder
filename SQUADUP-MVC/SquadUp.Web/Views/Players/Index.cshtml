@@ -1,0 +1,35 @@
+@* OWNER: ADMIN component - Player Profiles *@
+@* LIST + FILTER players (public fields only - no emails) *@
+@model List<clsPlayer>
+@{
+    ViewData["Title"] = "Players";
+    string selectedSport = ViewBag.Sport ?? "";
+}
+<p class="back"><a asp-controller="Home" asp-action="Games">&larr; Games</a></p>
+<h1>Players</h1>
+<form method="get" class="filters">
+    <input name="name" value="@ViewBag.Name" placeholder="Search by name" maxlength="50" />
+    <select name="sport">
+        <option value="">Any sport</option>
+        @foreach (string sport in clsPlayer.Sports)
+        {
+            <option value="@sport" selected="@(sport == selectedSport)">@sport</option>
+        }
+    </select>
+    <button class="button" type="submit">Filter</button>
+    <a class="button ghost" asp-action="Index">Clear</a>
+</form>
+<p class="muted">@Model.Count player(s) found</p>
+<table class="table">
+    <thead><tr><th>Name</th><th>Preferred sport</th><th>Bio</th></tr></thead>
+    <tbody>
+        @foreach (clsPlayer p in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@p.PlayerID">@p.DisplayName</a></td>
+                <td>@(p.PreferredSport == "" ? "-" : p.PreferredSport)</td>
+                <td>@p.Bio</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,4 @@
+@* OWNER: REGISTRATION component - Game Registrations *@
+@* REGISTRATION component - plugs the players panel into the Management component's game page *@
+@model clsGame
+@await Component.InvokeAsync("GameRegistrations", new { game = Model })

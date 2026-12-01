@@ -1,0 +1,22 @@
+{
+  // SQUADUP - FINAL project: press F5 to run with the debugger (breakpoints work)
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SQUADUP: Debug website",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "SQUADUP: Build",
+      "program": "${workspaceFolder}/SQUADUP-MVC/SquadUp.Web/bin/Debug/net10.0/SquadUp.Web.dll",
+      "cwd": "${workspaceFolder}/SQUADUP-MVC/SquadUp.Web",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5080"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      }
+    }
+  ]
+}

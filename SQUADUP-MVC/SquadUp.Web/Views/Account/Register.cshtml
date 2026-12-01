@@ -1,0 +1,41 @@
+@* OWNER: ADMIN component - Player Profiles *@
+@* REGISTER page (ADD a player) *@
+@model PlayerForm
+@{
+    ViewData["Title"] = "Create account";
+}
+<div class="form-page">
+    <h1>Create your account</h1>
+    @if (ViewBag.Error != null)
+    {
+        <partial name="_Errors" model="(string)ViewBag.Error" />
+    }
+    <form asp-controller="Account" asp-action="Register" method="post" class="form">
+        <label asp-for="DisplayName">Display name *</label>
+        <input asp-for="DisplayName" maxlength="50" required />
+
+        <label asp-for="Email">Email *</label>
+        <input asp-for="Email" type="email" maxlength="150" required autocomplete="username" />
+
+        <label asp-for="Password">Password * <small>(8-64 characters, at least one letter and one number)</small></label>
+        <input asp-for="Password" type="password" maxlength="64" required autocomplete="new-password" />
+
+        <label asp-for="ConfirmPassword">Confirm password *</label>
+        <input asp-for="ConfirmPassword" type="password" maxlength="64" required autocomplete="new-password" />
+
+        <label asp-for="PreferredSport">Preferred sport</label>
+        <select asp-for="PreferredSport">
+            <option value="">No preference</option>
+            @foreach (string sport in clsPlayer.Sports)
+            {
+                <option value="@sport">@sport</option>
+            }
+        </select>
+
+        <label asp-for="Bio">Short bio <small>(optional, up to 300 characters)</small></label>
+        <textarea asp-for="Bio" maxlength="300" rows="3"></textarea>
+
+        <button class="button" type="submit">Create account</button>
+    </form>
+    <p>Already registered? <a asp-controller="Account" asp-action="Login">Sign in</a></p>
+</div>

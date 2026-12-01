@@ -1,0 +1,30 @@
+@* OWNER: MANAGEMENT component - Game Management *@
+@* LIST the games I organise *@
+@model List<clsGame>
+@{
+    ViewData["Title"] = "Hosting";
+}
+<p class="back"><a asp-controller="Home" asp-action="Games">&larr; Games</a></p>
+<h1>Games I host</h1>
+<a class="button" asp-action="Create">+ Host a game</a>
+@if (Model.Count == 0)
+{
+    <p class="empty">You are not hosting any games yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Game</th><th>When</th><th>Places</th><th>Status</th></tr></thead>
+        <tbody>
+            @foreach (clsGame g in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@g.GameID">@g.Title</a></td>
+                    <td>@g.StartLocal.ToString("ddd d MMM yyyy, HH:mm")</td>
+                    <td>@g.Occupancy / @g.Capacity</td>
+                    <td><partial name="_StatusBadge" model="g.Status" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

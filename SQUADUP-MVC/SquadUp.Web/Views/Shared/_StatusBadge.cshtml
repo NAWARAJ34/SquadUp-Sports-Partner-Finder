@@ -1,0 +1,4 @@
+@* OWNER: TEAM FILE (shared skeleton - everyone) *@
+@* Coloured badge for a status such as Open, Draft, Confirmed, NoShow *@
+@model string
+<span class="badge badge-@Model.ToLower()">@(Model == "NoShow" ? "No-show" : Model)</span>

@@ -1,0 +1,22 @@
+{
+  // SQUADUP - FINAL (all components merged): one-click tasks
+  // Terminal > Run Task...   (Ctrl+Shift+B = Build)
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "SQUADUP: Build", "type": "shell", "command": "dotnet build SQUADUP-MVC/SquadUp.Web",
+      "group": { "kind": "build", "isDefault": true }, "problemMatcher": "$msCompile" },
+    { "label": "SQUADUP: Run website", "type": "shell", "command": "dotnet run --project SQUADUP-MVC/SquadUp.Web",
+      "problemMatcher": [], "presentation": { "reveal": "always", "panel": "dedicated" } },
+    { "label": "SQUADUP: Run website (auto-reload on save)", "type": "shell", "command": "dotnet watch --project SQUADUP-MVC/SquadUp.Web",
+      "problemMatcher": [], "presentation": { "reveal": "always", "panel": "dedicated" } },
+    { "label": "Registration: Run tests", "type": "shell", "command": "dotnet test SquadUp.Tests.Registration",
+      "group": { "kind": "test", "isDefault": true }, "problemMatcher": "$msCompile" },
+    { "label": "Management: Run tests", "type": "shell", "command": "dotnet test SquadUp.Tests.Management",
+      "group": "test", "problemMatcher": "$msCompile" },
+    { "label": "Admin: Run tests", "type": "shell", "command": "dotnet test SquadUp.Tests.Admin",
+      "group": "test", "problemMatcher": "$msCompile" },
+    { "label": "All components: Run tests", "type": "shell", "command": "dotnet test SQUADUP-Final.sln",
+      "group": "test", "problemMatcher": "$msCompile" },
+    { "label": "SQUADUP: Stop website", "type": "shell", "command": "taskkill /IM SquadUp.Web.exe /F", "problemMatcher": [] }
+  ]
+}

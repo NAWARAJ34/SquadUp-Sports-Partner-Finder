@@ -1,0 +1,19 @@
+@* OWNER: MANAGEMENT component - Game Management *@
+@* ADD a game (saved as Draft) *@
+@model GameForm
+@{
+    ViewData["Title"] = "Host a game";
+}
+<p class="back"><a asp-controller="Home" asp-action="Games">&larr; Games</a></p>
+<div class="form-page">
+    <h1>Host a game</h1>
+    <p class="muted">Your game is saved as a Draft first. Publish it when you are ready - your own place is reserved automatically.</p>
+    @if (ViewBag.Error != null)
+    {
+        <partial name="_Errors" model="(string)ViewBag.Error" />
+    }
+    <form asp-action="Create" method="post" class="form">
+        <partial name="_GameForm" model="Model" />
+        <button class="button" type="submit">Save draft</button>
+    </form>
+</div>

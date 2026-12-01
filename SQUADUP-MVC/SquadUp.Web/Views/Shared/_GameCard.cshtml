@@ -1,0 +1,23 @@
+@* OWNER: MANAGEMENT component - Game Management *@
+@* One game shown as a card (used on Home and Find a game) *@
+@model clsGame
+<a class="card game-card" asp-controller="Games" asp-action="Details" asp-route-id="@Model.GameID">
+    <div class="card-top">
+        <span class="chip">@Model.Sport</span>
+        <span class="chip light">@Model.SkillLevel</span>
+    </div>
+    <h3>@Model.Title</h3>
+    <p class="muted">@Model.StartLocal.ToString("ddd d MMM, HH:mm") - @Model.EndLocal.ToString("HH:mm")</p>
+    <p class="muted">@Model.Venue</p>
+    <div class="card-bottom">
+        <span>by @Model.OrganiserName</span>
+        @if (Model.PlacesLeft == 0)
+        {
+            <strong class="full">Full</strong>
+        }
+        else
+        {
+            <strong>@Model.PlacesLeft of @Model.Capacity places left</strong>
+        }
+    </div>
+</a>

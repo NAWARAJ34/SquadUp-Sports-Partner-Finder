@@ -1,0 +1,41 @@
+@* OWNER: MANAGEMENT component - Game Management *@
+@* LIST + FILTER upcoming open games *@
+@model List<clsGame>
+@{
+    ViewData["Title"] = "Find a game";
+    string selectedSport = ViewBag.Sport ?? "";
+    string selectedSkill = ViewBag.Skill ?? "";
+}
+<p class="back"><a asp-controller="Home" asp-action="Games">&larr; Games</a></p>
+<h1>Find a game</h1>
+<form method="get" class="filters">
+    <input name="search" value="@ViewBag.Search" placeholder="Search title or venue" maxlength="80" />
+    <select name="sport">
+        <option value="">Any sport</option>
+        @foreach (string sport in clsGame.Sports)
+        {
+            <option value="@sport" selected="@(sport == selectedSport)">@sport</option>
+        }
+    </select>
+    <select name="skill">
+        <option value="">Any level</option>
+        @foreach (string level in clsGame.SkillLevels)
+        {
+            <option value="@level" selected="@(level == selectedSkill)">@level</option>
+        }
+    </select>
+    <input name="date" type="date" value="@ViewBag.Date" />
+    <button class="button" type="submit">Filter</button>
+    <a class="button ghost" asp-action="Index">Clear</a>
+</form>
+<p class="muted">@Model.Count game(s) found</p>
+@if (Model.Count == 0)
+{
+    <p class="empty">No games match. Try another filter or <a asp-action="Create">host one</a>.</p>
+}
+<div class="card-grid">
+    @foreach (clsGame game in Model)
+    {
+        <partial name="_GameCard" model="game" />
+    }
+</div>

@@ -1,0 +1,65 @@
+@* OWNER: MANAGEMENT component - Game Management *@
+@* FIND - one game (MANAGEMENT component).
+   The players list and Join / Leave buttons belong to the REGISTRATION component. They appear
+   at the bottom through the optional partial "_Registrations", so this page
+   still works before the Registration component has been added. *@
+@model clsGame
+@{
+    clsGame g = Model;
+    bool isOrganiser = ViewBag.IsOrganiser == true;
+    bool canEdit = isOrganiser && (g.Status == "Draft" || g.Status == "Open") && !g.HasStarted;
+    ViewData["Title"] = g.Title;
+}
+<p><a asp-action="Index">&larr; All games</a></p>
+<div class="card">
+    <div class="card-top">
+        <span class="chip">@g.Sport</span>
+        <span class="chip light">@g.SkillLevel</span>
+        <partial name="_StatusBadge" model="g.Status" />
+    </div>
+    <h1>@g.Title</h1>
+    <dl class="details">
+        <dt>When</dt><dd>@g.StartLocal.ToString("dddd d MMMM yyyy, HH:mm") - @g.EndLocal.ToString("HH:mm")</dd>
+        <dt>Where</dt><dd>@g.Venue</dd>
+        <dt>Organiser</dt><dd><a asp-controller="Players" asp-action="Details" asp-route-id="@g.OrganiserID">@g.OrganiserName</a></dd>
+        <dt>Places</dt><dd>@g.Occupancy taken of @g.Capacity (@g.PlacesLeft left)</dd>
+    </dl>
+
+    @if (isOrganiser)
+    {
+        <div class="actions">
+            <strong>Organiser:</strong>
+            @if (canEdit)
+            {
+                <a class="button ghost" asp-action="Edit" asp-route-id="@g.GameID">Edit</a>
+            }
+            @if (g.Status == "Draft" && !g.HasStarted)
+            {
+                <form asp-action="Publish" asp-route-id="@g.GameID" method="post" class="inline">
+                    <button class="button" type="submit">Publish game</button>
+                </form>
+            }
+            @if (g.Status == "Draft")
+            {
+                <form asp-action="Delete" asp-route-id="@g.GameID" method="post" class="inline">
+                    <button class="button danger" type="submit">Delete draft</button>
+                </form>
+            }
+            @if ((g.Status == "Draft" || g.Status == "Open") && !g.HasStarted)
+            {
+                <form asp-action="Cancel" asp-route-id="@g.GameID" method="post" class="inline">
+                    <button class="button danger" type="submit">Cancel game</button>
+                </form>
+            }
+            @if (g.Status == "Open" && g.HasEnded)
+            {
+                <form asp-action="Complete" asp-route-id="@g.GameID" method="post" class="inline">
+                    <button class="button" type="submit">Mark completed</button>
+                </form>
+            }
+        </div>
+    }
+</div>
+
+@* ---- REGISTRATION component plugs in here (players list, Join / Leave, attendance link) ---- *@
+<partial name="_Registrations" model="g" optional="true" />

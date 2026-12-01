@@ -1,0 +1,43 @@
+@* OWNER: MANAGEMENT component - Game Management *@
+@* The fields shared by Create and Edit *@
+@model GameForm
+<label asp-for="Title">Title *</label>
+<input asp-for="Title" maxlength="80" required />
+
+<label asp-for="Sport">Sport *</label>
+<select asp-for="Sport">
+    @foreach (string sport in clsGame.Sports)
+    {
+        <option value="@sport">@sport</option>
+    }
+</select>
+
+<label asp-for="Venue">Venue *</label>
+<input asp-for="Venue" maxlength="120" required />
+
+<div class="two-cols">
+    <div>
+        <label asp-for="StartAt">Start *</label>
+        <input asp-for="StartAt" type="datetime-local" required />
+    </div>
+    <div>
+        <label asp-for="EndAt">End * <small>(max 2 hours after start)</small></label>
+        <input asp-for="EndAt" type="datetime-local" required />
+    </div>
+</div>
+
+<div class="two-cols">
+    <div>
+        <label asp-for="SkillLevel">Skill level *</label>
+        <select asp-for="SkillLevel">
+            @foreach (string level in clsGame.SkillLevels)
+            {
+                <option value="@level">@level</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label asp-for="Capacity">Capacity * <small>(2-30, including you)</small></label>
+        <input asp-for="Capacity" type="number" min="2" max="30" required />
+    </div>
+</div>

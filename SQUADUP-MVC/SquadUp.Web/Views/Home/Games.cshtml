@@ -1,0 +1,44 @@
+@* OWNER: TEAM FILE (shared skeleton - everyone) *@
+@* GAMES - the main menu for everything to do with games *@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Games";
+}
+<section class="page-head">
+    <p class="eyebrow">Games</p>
+    <h1>Ready to play, @Model.PlayerName?</h1>
+    <p class="lead">Find a game that is already hosted, or host your own and let others join.</p>
+</section>
+
+<div class="hub-grid">
+    <a class="hub-tile hub-find" asp-controller="Games" asp-action="Index">
+        <span class="hub-icon">🔍</span>
+        <strong>Find a game</strong>
+        <span>Search hosted games by sport, level, date or venue - then join</span>
+    </a>
+    <a class="hub-tile hub-host" asp-controller="Games" asp-action="Create">
+        <span class="hub-icon">＋</span>
+        <strong>Host a game</strong>
+        <span>Create a game, save it as a draft and publish it</span>
+    </a>
+    <a class="hub-tile" asp-controller="Games" asp-action="Hosted">
+        <span class="hub-icon">🏟</span>
+        <strong>Games I host</strong>
+        <span>Edit, publish, cancel, complete or delete your games</span>
+    </a>
+    <a class="hub-tile" asp-controller="Registrations" asp-action="MyGames">
+        <span class="hub-icon">📅</span>
+        <strong>My games</strong>
+        <span>Games you have joined, and your history</span>
+    </a>
+    <a class="hub-tile" asp-controller="Registrations" asp-action="AttendanceGames">
+        <span class="hub-icon">✔</span>
+        <strong>Attendance</strong>
+        <span>Mark who attended your finished games</span>
+    </a>
+    <a class="hub-tile" asp-controller="Players" asp-action="Index">
+        <span class="hub-icon">👥</span>
+        <strong>Players</strong>
+        <span>See who plays what on campus</span>
+    </a>
+</div>

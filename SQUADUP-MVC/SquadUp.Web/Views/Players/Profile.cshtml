@@ -1,0 +1,127 @@
+@* OWNER: ADMIN component - Player Profiles *@
+@* MY PROFILE - the player's home page after signing in.
+   - Banner with avatar, name, favourite sport and "Go to games"
+   - About me / Favourite sport / Quick start cards
+   - EDIT profile in a fold-out panel
+   - Settings menu (☰ button): Change password, Deactivate, Delete (with a confirm step) *@
+@model PlayerForm
+@{
+    ViewData["Title"] = "My profile";
+    string name = string.IsNullOrWhiteSpace(Model.DisplayName) ? User.Identity.Name : Model.DisplayName;
+    string sport = Model.PreferredSport ?? "";
+    string sportIcon = sport == "Football" ? "⚽" : sport == "Basketball" ? "🏀" : sport == "Badminton" ? "🏸" : sport == "Other" ? "🎯" : "🏅";
+    string sportClass = sport == "" ? "sport-none" : "sport-" + sport.ToLower();
+    bool hasErrors = ViewBag.Error != null;
+}
+
+<section class="profile-card @sportClass">
+    <div class="profile-cover">
+        @* ---- Settings menu: hidden until the ☰ button is clicked ---- *@
+        <details class="menu settings-menu">
+            <summary class="icon-button" aria-label="Account settings" title="Account settings">☰</summary>
+            <div class="menu-panel">
+                <a class="menu-item" href="#edit" onclick="document.getElementById('edit').open = true">✏&nbsp; Edit profile</a>
+                <a class="menu-item" asp-controller="Account" asp-action="ChangePassword">🔒&nbsp; Change password</a>
+                <div class="menu-divider"></div>
+
+                <details class="confirm">
+                    <summary class="menu-item">⏸&nbsp; Deactivate account</summary>
+                    <div class="confirm-box">
+                        <p>Keeps your game history but you can no longer sign in. Leave your upcoming games first.</p>
+                        <form asp-action="Deactivate" method="post">
+                            <button class="button danger small" type="submit">Yes, deactivate</button>
+                        </form>
+                    </div>
+                </details>
+
+                <details class="confirm">
+                    <summary class="menu-item danger-text">🗑&nbsp; Delete account</summary>
+                    <div class="confirm-box">
+                        <p>Permanent. Only possible if you have never hosted or joined a game.</p>
+                        <form asp-action="Delete" method="post">
+                            <button class="button danger small" type="submit">Yes, delete forever</button>
+                        </form>
+                    </div>
+                </details>
+            </div>
+        </details>
+    </div>
+
+    <div class="profile-body">
+        <span class="avatar huge">@name.Substring(0, 1).ToUpper()</span>
+        <div class="profile-info">
+            <h1>@name</h1>
+            <p class="profile-tags">
+                <span class="chip">@sportIcon @(sport == "" ? "No favourite sport yet" : sport)</span>
+                <span class="chip light">Player</span>
+            </p>
+        </div>
+        <a class="button big go-games" asp-controller="Home" asp-action="Games">Go to games &rarr;</a>
+    </div>
+</section>
+
+@if (hasErrors)
+{
+    <partial name="_Errors" model="(string)ViewBag.Error" />
+}
+
+<div class="profile-cards">
+    <section class="card about-card">
+        <h2>About me</h2>
+        @if (string.IsNullOrWhiteSpace(Model.Bio))
+        {
+            <p class="muted">You haven't written a bio yet. Tell other players what you like to play.</p>
+            <a href="#edit" onclick="document.getElementById('edit').open = true">Add a bio &rarr;</a>
+        }
+        else
+        {
+            <p class="bio-text">“@Model.Bio”</p>
+        }
+    </section>
+
+    <section class="card sport-card">
+        <span class="sport-big">@sportIcon</span>
+        <div>
+            <h2>Favourite sport</h2>
+            <p class="muted">@(sport == "" ? "Pick one in Edit profile" : sport)</p>
+        </div>
+    </section>
+
+    <section class="card quick-card">
+        <h2>Quick start</h2>
+        <a class="quick-link" asp-controller="Games" asp-action="Index"><span>🔍</span> Find a game</a>
+        <a class="quick-link" asp-controller="Games" asp-action="Create"><span>＋</span> Host a game</a>
+        <a class="quick-link" asp-controller="Registrations" asp-action="MyGames"><span>📅</span> My games</a>
+    </section>
+</div>
+
+@* ---- Edit profile (fold-out; opens by itself if there were errors) ---- *@
+<details class="edit-panel" id="edit" open="@hasErrors">
+    <summary><span>✏ Edit profile</span><span class="muted">Name, email, favourite sport, bio</span></summary>
+    <form asp-action="Profile" method="post" class="edit-form">
+        <div class="two-cols">
+            <div>
+                <label asp-for="DisplayName">Display name *</label>
+                <input asp-for="DisplayName" maxlength="50" required />
+            </div>
+            <div>
+                <label asp-for="Email">Email * <small>(private - only you can see it)</small></label>
+                <input asp-for="Email" type="email" maxlength="150" required />
+            </div>
+        </div>
+
+        <label asp-for="PreferredSport">Favourite sport</label>
+        <select asp-for="PreferredSport">
+            <option value="">No preference</option>
+            @foreach (string s in clsPlayer.Sports)
+            {
+                <option value="@s">@s</option>
+            }
+        </select>
+
+        <label asp-for="Bio">Short bio <small>(up to 300 characters)</small></label>
+        <textarea asp-for="Bio" maxlength="300" rows="3"></textarea>
+
+        <button class="button" type="submit">Save changes</button>
+    </form>
+</details>

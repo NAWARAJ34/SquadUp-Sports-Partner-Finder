@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    SQUADUP - ASP.NET Core MVC website
+    Presentation layer = Views + Controllers
+    Middle layer       = Models (clsPlayer, clsGame, clsRegistration ...)
+    Data layer         = SQL Server (Database/*.sql) reached through Data/clsDataConnection.cs
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Kept off so the code stays simple (no ? and ! everywhere) -->
+    <Nullable>disable</Nullable>
+    <RootNamespace>SquadUp.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The only extra package: the official SQL Server driver -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+    <!-- Patched version of a library SqlClient uses (removes NU1902/NU1903 warnings) -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+  </ItemGroup>
+
+</Project>
